@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cross Global Academy Baseball: The Card Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Red Academy -->
+    <!-- Application Structure Plan: A thematic, single-page scrolling site that guides users from the high-level concept to detailed rules and strategy. The structure (Hero, Vision, Card Anatomy, Core Mechanic, Rules, Strategy) is designed to mirror the natural learning process for a new game. Interactive elements like clickable card diagrams and a dynamic Whot-to-Baseball comparison tool are used to make learning active rather than passive, which is ideal for the target audience. This narrative flow is more effective for explaining a new concept than a dashboard layout. -->
+    <!-- Visualization & Content Choices: Key information is presented using the most effective interactive methods. Card anatomy is taught via a clickable HTML/CSS diagram. The core Whot-to-Baseball mapping is an interactive two-column layout, which is more engaging than a static table. A Chart.js donut chart visualizes the deck composition for a quick overview. Rules are organized into tabs to prevent information overload. This approach uses interaction to clarify complex information and make the experience engaging, all while adhering to the no-SVG/Mermaid constraint. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .active-nav {
+            color: #DC2626; /* red-600 */
+            font-weight: 700;
+        }
+        .inactive-nav {
+            color: #4B5563; /* gray-600 */
+        }
+        .active-tab {
+            background-color: #DC2626; /* red-600 */
+            color: white;
+        }
+        .inactive-tab {
+            background-color: #F3F4F6; /* gray-100 */
+            color: #4B5563; /* gray-600 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <img src="https://storage.googleapis.com/garden-prod/upload/A4%20Size%20Flyer.jpg-e0465d90-7cba-4e00-a954-745349d3342d" alt="CGA Logo" class="h-10 w-10 rounded-full">
+                <span class="font-bold text-lg text-gray-800 hidden sm:block">CGA Baseball</span>
+            </div>
+            <div class="flex items-center space-x-4 md:space-x-6 text-sm font-semibold">
+                <a href="#vision" class="nav-link inactive-nav hover:text-red-600 transition-colors">Vision</a>
+                <a href="#cards" class="nav-link inactive-nav hover:text-red-600 transition-colors">The Cards</a>
+                <a href="#rules" class="nav-link inactive-nav hover:text-red-600 transition-colors">Rules</a>
+                <a href="#strategy" class="nav-link inactive-nav hover:text-red-600 transition-colors">Strategy</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4">
+
+        <section id="hero" class="text-center py-16 md:py-24">
+            <img src="https://storage.googleapis.com/garden-prod/upload/A4%20Size%20Flyer.jpg-e0465d90-7cba-4e00-a954-745349d3342d" alt="Cross Global Academy Logo" class="w-32 h-32 md:w-40 md:h-40 mx-auto rounded-full shadow-lg mb-6">
+            <h1 class="text-4xl md:text-6xl font-black text-gray-900 leading-tight">Cross Global Academy<br>Baseball: The Card Game</h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">The thrill of baseball meets the simple fun of Whot. Easy to learn, strategic to master. Are you ready to play ball?</p>
+        </section>
+
+        <section id="vision" class="py-12 md:py-16 bg-white rounded-2xl shadow-md">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-red-600 mb-4">Game Vision</h2>
+                <p class="text-lg text-gray-700 px-4">
+                    This section explains the core idea behind the game. It's designed to be an accessible and enjoyable entry point to baseball for everyone—from kids and college students to aspiring players. By blending the familiar "match by symbol or number" mechanic of Whot with baseball's strategic plays, the game makes learning baseball terminology and flow intuitive and fun.
+                </p>
+            </div>
+        </section>
+
+        <section id="cards" class="py-12 md:py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Meet The Cards</h2>
+                <p class="mt-2 text-lg text-gray-600">Explore the anatomy of a card and see how the deck is built.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div class="flex flex-col items-center">
+                    <p class="text-center mb-4 font-semibold text-gray-700">Click on a card element to learn more.</p>
+                    <div id="interactive-card" class="w-64 h-96 bg-white rounded-2xl shadow-2xl p-4 border-4 border-red-600 flex flex-col justify-between transition-transform transform hover:scale-105 cursor-pointer">
+                        <div id="card-situation" class="text-center py-4 px-2 bg-yellow-300 rounded-lg border-2 border-yellow-500">
+                            <span class="text-2xl font-bold text-gray-800">First Base</span>
+                            <span class="block text-sm font-semibold text-gray-600">(Situation)</span>
+                        </div>
+                        <div id="card-action" class="text-center py-8">
+                            <span class="text-6xl font-black text-red-600">Single</span>
+                            <span class="block text-lg font-bold text-gray-700 mt-2">(Action/Outcome)</span>
+                        </div>
+                        <div class="text-right">
+                            <img src="https://storage.googleapis.com/garden-prod/upload/A4%20Size%20Flyer.jpg-e0465d90-7cba-4e00-a954-745349d3342d" alt="CGA Logo" class="h-8 w-8 inline-block opacity-75">
+                        </div>
+                    </div>
+                </div>
+                <div id="card-explanation" class="bg-white p-6 rounded-2xl shadow-lg min-h-[24rem] flex flex-col justify-center">
+                    <h3 id="explanation-title" class="text-2xl font-bold text-red-600 mb-2">Card Anatomy</h3>
+                    <p id="explanation-text" class="text-gray-700 text-lg">
+                        Each card has two main parts. The **Situation** (top) tells you the state of play on the field, like a runner on First Base. The **Action/Outcome** (center) is the specific play, like a Single. You match one of these to play a card.
+                    </p>
+                </div>
+            </div>
+             <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center mt-16">
+                <div class="order-2 md:order-1">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Deck Composition</h3>
+                    <p class="text-gray-700 mb-4">A standard deck has a balanced mix of cards to ensure exciting and strategic gameplay. This chart shows a typical distribution. "Situation" cards form the bulk of the deck, representing the flow of the game, while powerful "Special Play" cards can turn the tide at any moment.</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><span class="font-bold text-red-600">Situation Cards:</span> Pitch, First Base, Second Base, Third Base, Home Plate.</li>
+                        <li><span class="font-bold text-yellow-500">Special Play Cards:</span> Strikeout, Home Run, Double Play, etc.</li>
+                    </ul>
+                </div>
+                <div class="chart-container order-1 md:order-2">
+                    <canvas id="deck-chart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="mechanics" class="py-12 md:py-20 bg-white rounded-2xl shadow-md">
+            <div class="text-center mb-12 max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-red-600">From Whot to Baseball</h2>
+                <p class="mt-2 text-lg text-gray-700 px-4">This section is your "Rosetta Stone." If you know Whot, you already know the basics of CGA Baseball. Click on a classic Whot card below to see its exciting new baseball equivalent and understand how the core mechanics have been adapted to the diamond.</p>
+            </div>
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="w-full md:w-1/3">
+                    <div class="space-y-3">
+                        <button data-whot="pick2" class="whot-btn w-full text-left p-4 rounded-lg bg-gray-100 hover:bg-red-100 transition-colors font-semibold">Whot "Pick 2"</button>
+                        <button data-whot="holdon" class="whot-btn w-full text-left p-4 rounded-lg bg-gray-100 hover:bg-red-100 transition-colors font-semibold">Whot "Hold On"</button>
+                        <button data-whot="skip" class="whot-btn w-full text-left p-4 rounded-lg bg-gray-100 hover:bg-red-100 transition-colors font-semibold">Whot "Skip"</button>
+                        <button data-whot="whot" class="whot-btn w-full text-left p-4 rounded-lg bg-gray-100 hover:bg-red-100 transition-colors font-semibold">"Whot" Card</button>
+                        <button data-whot="market" class="whot-btn w-full text-left p-4 rounded-lg bg-gray-100 hover:bg-red-100 transition-colors font-semibold">"General Market"</button>
+                    </div>
+                </div>
+                <div id="baseball-equivalent" class="w-full md:w-2/3 bg-gray-50 rounded-2xl p-6 flex items-center justify-center transition-all duration-300">
+                    <div class="text-center">
+                        <h3 id="equivalent-title" class="text-2xl font-bold text-gray-800">Select a Whot card to start.</h3>
+                        <p id="equivalent-desc" class="text-gray-600 mt-2"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rules" class="py-12 md:py-20">
+             <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">How to Play</h2>
+                <p class="mt-2 text-lg text-gray-600">Learn the rules of the game, from setting up to winning the series.</p>
+            </div>
+            <div class="max-w-5xl mx-auto">
+                <div class="flex justify-center space-x-2 md:space-x-4 mb-8 border-b border-gray-200 pb-2">
+                    <button data-tab="setup" class="rule-tab active-tab px-4 py-2 md:px-6 md:py-3 rounded-t-lg font-semibold transition-colors">Setup</button>
+                    <button data-tab="gameplay" class="rule-tab inactive-tab px-4 py-2 md:px-6 md:py-3 rounded-t-lg font-semibold transition-colors">Gameplay</button>
+                    <button data-tab="special" class="rule-tab inactive-tab px-4 py-2 md:px-6 md:py-3 rounded-t-lg font-semibold transition-colors">Special Plays</button>
+                    <button data-tab="scoring" class="rule-tab inactive-tab px-4 py-2 md:px-6 md:py-3 rounded-t-lg font-semibold transition-colors">Scoring</button>
+                </div>
+                <div id="rules-content" class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                    <div id="setup-content" class="rule-content">
+                        <h3 class="text-2xl font-bold text-red-600 mb-4">Game Setup: Stepping Up to the Plate</h3>
+                        <ol class="list-decimal list-inside space-y-3 text-gray-700 text-lg">
+                            <li>Use a full, shuffled deck (50-60 cards).</li>
+                            <li>Deal 3 to 6 cards to each player (5 is recommended).</li>
+                            <li>Place remaining cards face down as the "Market" (draw pile).</li>
+                            <li>Turn the top card of the Market face up to start the "Call Card" (discard pile).</li>
+                            <li>The player to the dealer's left goes first.</li>
+                        </ol>
+                    </div>
+                    <div id="gameplay-content" class="rule-content hidden">
+                        <h3 class="text-2xl font-bold text-red-600 mb-4">The At-Bat: Your Turn</h3>
+                        <p class="text-gray-700 text-lg mb-4">On your turn, you must do one of the following:</p>
+                        <ul class="list-disc list-inside space-y-3 text-gray-700 text-lg">
+                            <li><b>Play a Matching Card:</b> Play a card that matches the Call Card's "Situation" OR "Action/Outcome".</li>
+                            <li><b>Play a "Strategic Timeout":</b> A wildcard to change the current Situation.</li>
+                            <li><b>Draw from the Market:</b> If you cannot or choose not to play, draw one card from the Market.</li>
+                        </ul>
+                    </div>
+                    <div id="special-content" class="rule-content hidden">
+                        <h3 class="text-2xl font-bold text-red-600 mb-4">Game-Changing Moments</h3>
+                        <p class="text-gray-700 text-lg mb-4">These cards have powerful effects that can change the course of the game. They are the heart of the game's strategy.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div class="bg-gray-100 p-4 rounded-lg">
+                                <h4 class="font-bold text-lg text-gray-800">Strikeout</h4>
+                                <p class="text-gray-600">Next player draws 2 cards. This effect can stack!</p>
+                            </div>
+                             <div class="bg-gray-100 p-4 rounded-lg">
+                                <h4 class="font-bold text-lg text-gray-800">Home Run</h4>
+                                <p class="text-gray-600">You get an extra turn. Play another card immediately.</p>
+                            </div>
+                             <div class="bg-gray-100 p-4 rounded-lg">
+                                <h4 class="font-bold text-lg text-gray-800">Double Play</h4>
+                                <p class="text-gray-600">The next player's turn is skipped.</p>
+                            </div>
+                             <div class="bg-gray-100 p-4 rounded-lg">
+                                <h4 class="font-bold text-lg text-gray-800">Strategic Timeout</h4>
+                                <p class="text-gray-600">The ultimate wildcard. Declare the next "Situation" to be played.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="scoring-content" class="rule-content hidden">
+                        <h3 class="text-2xl font-bold text-red-600 mb-4">Winning the Game</h3>
+                        <p class="text-gray-700 text-lg mb-4">The first player to play their last card wins the "inning." For a full game, play multiple innings (e.g., 9) and track points. The player with the <b>lowest</b> score at the end wins!</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left mt-4">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="p-3 font-semibold">Card Type</th>
+                                        <th class="p-3 font-semibold">Points (if left in hand)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="p-3">Regular Action/Outcome Cards</td>
+                                        <td class="p-3">Face value (e.g., "2 Runs" = 2 pts)</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-3">Home Plate (Star) Cards</td>
+                                        <td class="p-3">Value inside the star (high value)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3">Special Action Cards</td>
+                                        <td class="p-3">10-20 points each (high penalty)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategy" class="py-12 md:py-20">
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-md">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-red-600 mb-6">Play Like a Pro</h2>
+                <p class="text-center text-lg text-gray-700 mb-8">This section provides advanced tips for players who want to master the game. Moving beyond the basic rules, these strategies focus on hand management, tactical deployment of special cards, and observing opponents—key skills for any serious player.</p>
+                <div class="grid md:grid-cols-2 gap-6 text-gray-700">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-lg">Manage Your Hand</h4>
+                        <p>Keep cards with similar Situations or Actions. Play your "odd cards out" early to streamline your options.</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-lg">Time Your Special Plays</h4>
+                        <p>Save powerful cards like "Strikeout" or "Double Play" for when an opponent is about to win.</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-lg">Watch Your Opponents</h4>
+                        <p>Pay attention to what cards others are playing or struggling to play. Adapt your strategy accordingly.</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-lg">Prioritize Power</h4>
+                        <p>Actively try to collect and hold onto Special Play cards. They are your key to controlling the game.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-20">
+        <div class="container mx-auto px-4 py-8 text-center">
+            <img src="https://storage.googleapis.com/garden-prod/upload/A4%20Size%20Flyer.jpg-e0465d90-7cba-4e00-a954-745349d3342d" alt="CGA Logo" class="h-16 w-16 mx-auto rounded-full mb-4">
+            <p class="font-bold text-xl">Cross Global Academy</p>
+            <p class="text-gray-400 mt-2">Making baseball known and played like others.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cardData = {
+                situation: {
+                    title: 'Baseball Situation',
+                    text: 'This is the "suit" of the card. It represents the current state of play on the field (e.g., Pitch, First Base, Second Base, etc.). You can play a card if its Situation matches the top card of the discard pile.'
+                },
+                action: {
+                    title: 'Baseball Action/Outcome',
+                    text: 'This is the "number" or "value" of the card. It represents a specific baseball play (e.g., Single, Out, Run). You can play a card if its Action/Outcome matches the top card of the discard pile.'
+                }
+            };
+
+            const explanationTitle = document.getElementById('explanation-title');
+            const explanationText = document.getElementById('explanation-text');
+
+            document.getElementById('card-situation').addEventListener('click', () => {
+                explanationTitle.textContent = cardData.situation.title;
+                explanationText.textContent = cardData.situation.text;
+            });
+
+            document.getElementById('card-action').addEventListener('click', () => {
+                explanationTitle.textContent = cardData.action.title;
+                explanationText.textContent = cardData.action.text;
+            });
+
+            const whotEquivalents = {
+                pick2: { title: 'Strikeout', desc: 'The baseball equivalent of "Pick 2". When played, the next player must draw 2 cards from the Market. This simulates a batter striking out and adds pressure on your opponent.' },
+                holdon: { title: 'Home Run', desc: 'The equivalent of "Hold On". Playing a Home Run card gives you an extra turn, allowing you to play another card immediately. It captures the massive momentum shift of a real home run.' },
+                skip: { title: 'Double Play', desc: 'The equivalent of "Skip". This card skips the next player\'s turn, perfectly simulating a swift double play that ends an offensive threat.' },
+                whot: { title: 'Strategic Timeout', desc: 'The ultimate wildcard, just like the "Whot" card. When you play it, you can declare any "Baseball Situation" for the next player to match, giving you total control over the game\'s flow.' },
+                market: { title: 'General Market', desc: 'This card forces all other players to draw a set number of cards from the Market, simulating a "tough inning" where the whole opposing team is struggling.' }
+            };
+
+            const equivalentTitle = document.getElementById('equivalent-title');
+            const equivalentDesc = document.getElementById('equivalent-desc');
+            const whotBtns = document.querySelectorAll('.whot-btn');
+
+            whotBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const whotKey = btn.dataset.whot;
+                    equivalentTitle.textContent = whotEquivalents[whotKey].title;
+                    equivalentDesc.textContent = whotEquivalents[whotKey].desc;
+                    
+                    whotBtns.forEach(b => b.classList.remove('bg-red-600', 'text-white'));
+                    btn.classList.add('bg-red-600', 'text-white');
+                });
+            });
+
+            const ruleTabs = document.querySelectorAll('.rule-tab');
+            const ruleContents = document.querySelectorAll('.rule-content');
+
+            ruleTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabName = tab.dataset.tab;
+
+                    ruleTabs.forEach(t => {
+                        t.classList.remove('active-tab');
+                        t.classList.add('inactive-tab');
+                    });
+                    tab.classList.add('active-tab');
+                    tab.classList.remove('inactive-tab');
+
+                    ruleContents.forEach(content => {
+                        if (content.id === `${tabName}-content`) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            const deckCtx = document.getElementById('deck-chart').getContext('2d');
+            const deckChart = new Chart(deckCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Situation Cards (Actions, Outcomes)', 'Special Play Cards'],
+                    datasets: [{
+                        label: 'Deck Composition',
+                        data: [45, 15],
+                        backgroundColor: [
+                            'rgba(220, 38, 38, 0.7)', // red-600
+                            'rgba(245, 158, 11, 0.7)' // amber-500
+                        ],
+                        borderColor: [
+                            'rgba(220, 38, 38, 1)',
+                            'rgba(245, 158, 11, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        title: {
+                            display: false,
+                        }
+                    }
+                }
+            });
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 60) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active-nav');
+                    link.classList.add('inactive-nav');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active-nav');
+                        link.classList.remove('inactive-nav');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
